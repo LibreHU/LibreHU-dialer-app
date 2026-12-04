@@ -126,4 +126,7 @@
     <string name="info_others">Codice, risorse e dati di altri progetti</string>
     <string name="info_others_hint">Toccane uno per leggerne la licenza.</string>
     <string name="info_close">Chiudi</string>
+    <string name="jancar_connecting">Connessione al servizio Bluetooth di Jancar…</string>
+    <string name="jancar_lost">Il servizio Bluetooth di Jancar si è arrestato</string>
+    <string name="jancar_missing">Il servizio Bluetooth di Jancar (com.jancar.btservice) non è installato</string>
 </resources>

@@ -126,4 +126,7 @@
     <string name="info_others">其他项目的代码、资源和数据</string>
     <string name="info_others_hint">点按一项查看其许可证。</string>
     <string name="info_close">关闭</string>
+    <string name="jancar_connecting">正在连接 Jancar 蓝牙服务…</string>
+    <string name="jancar_lost">Jancar 蓝牙服务已停止</string>
+    <string name="jancar_missing">未安装 Jancar 蓝牙服务（com.jancar.btservice）</string>
 </resources>

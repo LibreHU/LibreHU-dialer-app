@@ -126,4 +126,7 @@
     <string name="info_others">Kód, zdroje a data jiných projektů</string>
     <string name="info_others_hint">Klepnutím zobrazíte licenci.</string>
     <string name="info_close">Zavřít</string>
+    <string name="jancar_connecting">Připojování ke službě Bluetooth od Jancar…</string>
+    <string name="jancar_lost">Služba Bluetooth od Jancar se zastavila</string>
+    <string name="jancar_missing">Služba Bluetooth od Jancar (com.jancar.btservice) není nainstalována</string>
 </resources>

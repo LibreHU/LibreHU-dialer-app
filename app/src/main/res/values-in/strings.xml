@@ -126,4 +126,7 @@
     <string name="info_others">Kode, sumber daya, dan data proyek lain</string>
     <string name="info_others_hint">Ketuk salah satu untuk membaca lisensinya.</string>
     <string name="info_close">Tutup</string>
+    <string name="jancar_connecting">Menghubungkan ke layanan Bluetooth Jancar…</string>
+    <string name="jancar_lost">Layanan Bluetooth Jancar berhenti</string>
+    <string name="jancar_missing">Layanan Bluetooth Jancar (com.jancar.btservice) tidak terpasang</string>
 </resources>
