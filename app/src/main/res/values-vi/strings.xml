@@ -126,4 +126,9 @@
     <string name="info_others">Mã, tài nguyên và dữ liệu của các dự án khác</string>
     <string name="info_others_hint">Chạm vào một mục để đọc giấy phép.</string>
     <string name="info_close">Đóng</string>
+    <string name="librehu_connecting">Đang kết nối với LibreHU-service…</string>
+    <string name="librehu_lost">LibreHU-service đã dừng</string>
+    <string name="librehu_missing">LibreHU-service chưa được cài đặt (hoặc được cài sau ứng dụng này: hãy cài lại ứng dụng)</string>
+    <string name="librehu_too_old">LibreHU-service quá cũ: cần Bluetooth API 3</string>
+    <string name="librehu_bt_off">Bluetooth đang tắt</string>
 </resources>

@@ -126,4 +126,9 @@
     <string name="info_others">Diğer projelerin kodu, kaynakları ve verileri</string>
     <string name="info_others_hint">Lisansını okumak için birine dokunun.</string>
     <string name="info_close">Kapat</string>
+    <string name="librehu_connecting">LibreHU-service\'e bağlanılıyor…</string>
+    <string name="librehu_lost">LibreHU-service durdu</string>
+    <string name="librehu_missing">LibreHU-service yüklü değil (veya bu uygulamadan sonra yüklendi: uygulamayı yeniden yükleyin)</string>
+    <string name="librehu_too_old">LibreHU-service çok eski: Bluetooth API 3 gerekli</string>
+    <string name="librehu_bt_off">Bluetooth kapalı</string>
 </resources>

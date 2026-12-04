@@ -126,4 +126,9 @@
     <string name="info_others">其他项目的代码、资源和数据</string>
     <string name="info_others_hint">点按一项查看其许可证。</string>
     <string name="info_close">关闭</string>
+    <string name="librehu_connecting">正在连接 LibreHU-service…</string>
+    <string name="librehu_lost">LibreHU-service 已停止</string>
+    <string name="librehu_missing">未安装 LibreHU-service（或在本应用之后安装：请重新安装本应用）</string>
+    <string name="librehu_too_old">LibreHU-service 版本过旧：需要蓝牙 API 3</string>
+    <string name="librehu_bt_off">蓝牙已关闭</string>
 </resources>

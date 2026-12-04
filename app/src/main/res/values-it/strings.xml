@@ -126,4 +126,9 @@
     <string name="info_others">Codice, risorse e dati di altri progetti</string>
     <string name="info_others_hint">Toccane uno per leggerne la licenza.</string>
     <string name="info_close">Chiudi</string>
+    <string name="librehu_connecting">Connessione a LibreHU-service…</string>
+    <string name="librehu_lost">LibreHU-service si è arrestato</string>
+    <string name="librehu_missing">LibreHU-service non è installato (o è stato installato dopo questa app: reinstalla l\'app)</string>
+    <string name="librehu_too_old">LibreHU-service è troppo vecchio: serve l\'API Bluetooth 3</string>
+    <string name="librehu_bt_off">Il Bluetooth è disattivato</string>
 </resources>
