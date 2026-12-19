@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Italian translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Dialer</string>
+    <string name="app_name">LibreHU Dialer Beta</string>
     <string name="tab_favorites">Preferiti</string>
     <string name="tab_recents">Recenti</string>
     <string name="tab_contacts">Contatti</string>
