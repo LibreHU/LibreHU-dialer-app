@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Korean translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Dialer</string>
+    <string name="app_name">LibreHU Dialer Beta</string>
     <string name="tab_favorites">즐겨찾기</string>
     <string name="tab_recents">최근 기록</string>
     <string name="tab_contacts">연락처</string>
