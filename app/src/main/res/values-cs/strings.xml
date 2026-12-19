@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Czech translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Dialer</string>
+    <string name="app_name">LibreHU Dialer Beta</string>
     <string name="tab_favorites">Oblíbené</string>
     <string name="tab_recents">Nedávné</string>
     <string name="tab_contacts">Kontakty</string>

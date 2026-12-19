@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Dutch translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Dialer</string>
+    <string name="app_name">LibreHU Dialer Beta</string>
     <string name="tab_favorites">Favorieten</string>
     <string name="tab_recents">Recent</string>
     <string name="tab_contacts">Contacten</string>
