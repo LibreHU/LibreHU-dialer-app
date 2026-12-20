@@ -58,6 +58,8 @@ class MainActivity : ComponentActivity() {
             pendingDial = null
             val needed = PhoneBackends.DIAL_PERMISSION
             if (n != null && (needed == null || granted(needed))) dial(n)
+            // The call watcher waits for BLUETOOTH_CONNECT on Android 14+: start it now that it may be granted.
+            CallWatcherService.start(this)
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -191,7 +193,13 @@ class MainActivity : ComponentActivity() {
         }
 
     private fun basePermissions(): List<String> =
-        listOfNotNull(Manifest.permission.READ_CONTACTS, Manifest.permission.READ_CALL_LOG, PhoneBackends.DIAL_PERMISSION)
+        listOfNotNull(
+            Manifest.permission.READ_CONTACTS,
+            Manifest.permission.READ_CALL_LOG,
+            PhoneBackends.DIAL_PERMISSION,
+            // Android 12+: the call watcher (non Telecom backends) runs as a connectedDevice foreground service.
+            Manifest.permission.BLUETOOTH_CONNECT.takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !PhoneBackends.NEEDS_DEFAULT_DIALER },
+        )
 
     private fun granted(permission: String) = checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
