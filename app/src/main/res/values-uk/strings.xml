@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service не встановлено (або встановлено після цього застосунку: перевстановіть застосунок)</string>
     <string name="librehu_too_old">LibreHU-service застарий: потрібен Bluetooth API 3</string>
     <string name="librehu_bt_off">Bluetooth вимкнено</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Назад</string>
+    <string name="kit_options">Параметри</string>
+    <string name="kit_on">УВІМК</string>
+    <string name="kit_off">ВИМК</string>
+    <string name="kit_page">Сторінка %1$d з %2$d</string>
+    <string name="open_bluetooth">Відкрити налаштування Bluetooth</string>
 </resources>

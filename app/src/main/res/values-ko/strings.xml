@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service가 설치되어 있지 않습니다(또는 이 앱보다 나중에 설치됨: 앱을 다시 설치하세요)</string>
     <string name="librehu_too_old">LibreHU-service가 너무 오래되었습니다: Bluetooth API 3이 필요합니다</string>
     <string name="librehu_bt_off">Bluetooth가 꺼져 있습니다</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">뒤로</string>
+    <string name="kit_options">옵션</string>
+    <string name="kit_on">켜기</string>
+    <string name="kit_off">끄기</string>
+    <string name="kit_page">%2$d페이지 중 %1$d페이지</string>
+    <string name="open_bluetooth">블루투스 설정 열기</string>
 </resources>

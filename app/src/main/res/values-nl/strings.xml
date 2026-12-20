@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service is niet geïnstalleerd (of na deze app geïnstalleerd: installeer de app opnieuw)</string>
     <string name="librehu_too_old">LibreHU-service is te oud: Bluetooth-API 3 vereist</string>
     <string name="librehu_bt_off">Bluetooth staat uit</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Terug</string>
+    <string name="kit_options">Opties</string>
+    <string name="kit_on">AAN</string>
+    <string name="kit_off">UIT</string>
+    <string name="kit_page">Pagina %1$d van %2$d</string>
+    <string name="open_bluetooth">Bluetooth-instellingen openen</string>
 </resources>

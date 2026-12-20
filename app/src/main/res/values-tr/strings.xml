@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service yüklü değil (veya bu uygulamadan sonra yüklendi: uygulamayı yeniden yükleyin)</string>
     <string name="librehu_too_old">LibreHU-service çok eski: Bluetooth API 3 gerekli</string>
     <string name="librehu_bt_off">Bluetooth kapalı</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Geri</string>
+    <string name="kit_options">Seçenekler</string>
+    <string name="kit_on">AÇIK</string>
+    <string name="kit_off">KAPALI</string>
+    <string name="kit_page">Sayfa %1$d / %2$d</string>
+    <string name="open_bluetooth">Bluetooth ayarlarını aç</string>
 </resources>

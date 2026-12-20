@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service není nainstalována (nebo byla nainstalována po této aplikaci: aplikaci přeinstalujte)</string>
     <string name="librehu_too_old">LibreHU-service je příliš stará: je potřeba Bluetooth API 3</string>
     <string name="librehu_bt_off">Bluetooth je vypnutý</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Zpět</string>
+    <string name="kit_options">Možnosti</string>
+    <string name="kit_on">ZAP</string>
+    <string name="kit_off">VYP</string>
+    <string name="kit_page">Strana %1$d z %2$d</string>
+    <string name="open_bluetooth">Otevřít nastavení Bluetooth</string>
 </resources>

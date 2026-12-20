@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service tidak terpasang (atau dipasang setelah aplikasi ini: pasang ulang aplikasi)</string>
     <string name="librehu_too_old">LibreHU-service terlalu lama: perlu Bluetooth API 3</string>
     <string name="librehu_bt_off">Bluetooth mati</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Kembali</string>
+    <string name="kit_options">Opsi</string>
+    <string name="kit_on">NYALA</string>
+    <string name="kit_off">MATI</string>
+    <string name="kit_page">Halaman %1$d dari %2$d</string>
+    <string name="open_bluetooth">Buka setelan Bluetooth</string>
 </resources>

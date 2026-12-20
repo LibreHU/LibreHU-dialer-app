@@ -131,4 +131,11 @@
     <string name="librehu_missing">LibreHU-service nu este instalat (sau a fost instalat după această aplicație: reinstalează aplicația)</string>
     <string name="librehu_too_old">LibreHU-service este prea vechi: este necesar API-ul Bluetooth 3</string>
     <string name="librehu_bt_off">Bluetooth este dezactivat</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Înapoi</string>
+    <string name="kit_options">Opțiuni</string>
+    <string name="kit_on">DA</string>
+    <string name="kit_off">NU</string>
+    <string name="kit_page">Pagina %1$d din %2$d</string>
+    <string name="open_bluetooth">Deschide setările Bluetooth</string>
 </resources>

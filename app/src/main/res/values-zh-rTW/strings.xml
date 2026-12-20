@@ -131,4 +131,11 @@
     <string name="librehu_missing">未安裝 LibreHU-service（或在本應用程式之後安裝：請重新安裝本應用程式）</string>
     <string name="librehu_too_old">LibreHU-service 版本過舊：需要藍牙 API 3</string>
     <string name="librehu_bt_off">藍牙已關閉</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">返回</string>
+    <string name="kit_options">選項</string>
+    <string name="kit_on">開</string>
+    <string name="kit_off">關</string>
+    <string name="kit_page">第 %1$d 頁，共 %2$d 頁</string>
+    <string name="open_bluetooth">開啟藍牙設定</string>
 </resources>
