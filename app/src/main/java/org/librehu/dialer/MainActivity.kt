@@ -16,6 +16,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import org.librehu.dialer.data.PhoneBook
 import org.librehu.dialer.phone.CallWatcherService
 import org.librehu.dialer.phone.Phone
 import org.librehu.dialer.phone.PhoneBackend
@@ -145,7 +146,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun dial(number: String) {
-        val n = number.trim()
+        val n = PhoneBook.dialString(number)
         if (n.isEmpty()) return
         val needed = PhoneBackends.DIAL_PERMISSION
         if (needed != null && !granted(needed)) {
@@ -156,6 +157,13 @@ class MainActivity : ComponentActivity() {
         if (phone.dial(n)) {
             state.number.value = ""
             state.showCall.value++
+            // A backend may drop a dial it cannot place without an error (no phone, number refused): no call after a
+            // few seconds, say so instead of nothing.
+            window.decorView.postDelayed({
+                if (!isDestroyed && phone.calls.value.none { it.status.live }) {
+                    Toast.makeText(this, getString(R.string.call_failed, n), Toast.LENGTH_LONG).show()
+                }
+            }, DIAL_CHECK_MS)
         } else {
             Toast.makeText(this, getString(R.string.call_failed, n), Toast.LENGTH_LONG).show()
         }
@@ -197,6 +205,9 @@ class MainActivity : ComponentActivity() {
         /** Number to call at once (dial pad widget). */
         const val EXTRA_CALL_NUMBER = "org.librehu.dialer.extra.CALL_NUMBER"
         private const val STATE_TAB = "tab"
+
+        /** Time for the phone to report the call (dialing) before the dialer says it did not start. */
+        private const val DIAL_CHECK_MS = 8_000L
 
         /** The activity is on screen (the call bubble and the backends check it). */
         @Volatile
