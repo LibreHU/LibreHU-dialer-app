@@ -129,4 +129,11 @@
     <string name="jancar_connecting">Conectando ao serviço Bluetooth da Jancar…</string>
     <string name="jancar_lost">O serviço Bluetooth da Jancar parou</string>
     <string name="jancar_missing">O serviço Bluetooth da Jancar (com.jancar.btservice) não está instalado</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Voltar</string>
+    <string name="kit_options">Opções</string>
+    <string name="kit_on">SIM</string>
+    <string name="kit_off">NÃO</string>
+    <string name="kit_page">Página %1$d de %2$d</string>
+    <string name="open_bluetooth">Abrir configurações de Bluetooth</string>
 </resources>

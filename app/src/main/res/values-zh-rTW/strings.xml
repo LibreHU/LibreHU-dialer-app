@@ -129,4 +129,11 @@
     <string name="jancar_connecting">正在連線至 Jancar 藍牙服務…</string>
     <string name="jancar_lost">Jancar 藍牙服務已停止</string>
     <string name="jancar_missing">未安裝 Jancar 藍牙服務（com.jancar.btservice）</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">返回</string>
+    <string name="kit_options">選項</string>
+    <string name="kit_on">開</string>
+    <string name="kit_off">關</string>
+    <string name="kit_page">第 %1$d 頁，共 %2$d 頁</string>
+    <string name="open_bluetooth">開啟藍牙設定</string>
 </resources>

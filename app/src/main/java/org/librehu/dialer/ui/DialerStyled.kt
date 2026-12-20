@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
@@ -61,6 +63,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -130,6 +137,16 @@ private fun recentIcon(type: RecentType): Pair<ImageVector, Color> =
         RecentType.MISSED -> Icons.AutoMirrored.Filled.CallMissed to Color(0xFFE5241B)
         RecentType.REJECTED -> Icons.Default.Block to Color(0xFFE5241B)
         RecentType.OTHER -> Icons.Default.Call to Color.White
+    }
+
+/** Spoken name of a call type (the arrow alone says it by colour). */
+private fun recentLabel(type: RecentType): Int =
+    when (type) {
+        RecentType.INCOMING -> R.string.call_incoming
+        RecentType.OUTGOING -> R.string.call_outgoing
+        RecentType.MISSED -> R.string.call_missed
+        RecentType.REJECTED -> R.string.call_rejected
+        RecentType.OTHER -> R.string.call
     }
 
 @Composable
@@ -231,6 +248,7 @@ private fun FactoryLinkStatus(link: PhoneLink) {
         color = if (link.connected) Color.White else Color(0xFF8A8C90),
         fontSize = 22.sp,
         maxLines = 1,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
     )
 }
 
@@ -382,7 +400,7 @@ private fun FactoryRecents(
                 val (icon, color) = recentIcon(r.type)
                 FactoryListRow(
                     r.title + if (r.count > 1) " (${r.count})" else "",
-                    leading = { Icon(icon, null, tint = color, modifier = Modifier.size(30.dp)) },
+                    leading = { Icon(icon, stringResource(recentLabel(r.type)), tint = color, modifier = Modifier.size(30.dp)) },
                     value = DateUtils.getRelativeTimeSpanString(r.date, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
                 ) { onDial(r.number) }
             }
@@ -395,7 +413,7 @@ private fun FactoryContacts(
     contacts: List<Contact>,
     onPick: (Contact) -> Unit,
 ) {
-    if (contacts.isEmpty()) return Text(stringResource(R.string.contacts_empty), color = Color(0xFFD2D3D8), fontSize = 22.sp, modifier = Modifier.padding(16.dp))
+    if (contacts.isEmpty()) return ContactsEmpty(Color(0xFFD2D3D8))
     LazyColumn(Modifier.fillMaxSize()) {
         var letter = ' '
         contacts.forEach { c ->
@@ -446,7 +464,7 @@ private fun FactoryFavorites(
                 val (icon, color) = recentIcon(r.type)
                 FactoryListRow(
                     r.title,
-                    leading = { Icon(icon, null, tint = color, modifier = Modifier.size(30.dp)) },
+                    leading = { Icon(icon, stringResource(recentLabel(r.type)), tint = color, modifier = Modifier.size(30.dp)) },
                     value = DateUtils.getRelativeTimeSpanString(r.date, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
                 ) { d.onDial(r.number) }
             }
@@ -610,7 +628,11 @@ private fun AmbientContacts(
                 )
             }
         }
-        if (shown.isEmpty()) Text(stringResource(R.string.contacts_empty), color = KitDim, fontSize = 21.sp, fontWeight = FontWeight.Light, modifier = Modifier.padding(24.dp))
+        if (contacts.isEmpty()) {
+            ContactsEmpty(KitDim)
+        } else if (shown.isEmpty()) {
+            Text(stringResource(R.string.contacts_empty), color = KitDim, fontSize = 21.sp, fontWeight = FontWeight.Light, modifier = Modifier.padding(24.dp))
+        }
         LazyColumn(Modifier.fillMaxSize()) {
             items(shown.size, key = { shown[it].id }) { i ->
                 val c = shown[i]
@@ -665,16 +687,19 @@ private fun AmbientRecents(
     var filter by rememberSaveable { mutableIntStateOf(0) }
     val types = listOf(null, RecentType.MISSED, RecentType.INCOMING, RecentType.OUTGOING)
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().height(56.dp)) {
+        Row(Modifier.fillMaxWidth().height(KIT_TARGET).selectableGroup()) {
             types.forEachIndexed { i, t ->
                 val open = i == filter
+                val name = stringResource(if (t == null) R.string.recents_all else recentLabel(t))
                 Box(
                     Modifier
                         .weight(1f)
                         .fillMaxHeight()
                         .border(BorderStroke(1.dp, if (open) DialerColors.Accent else DialerColors.Accent.copy(alpha = 0.6f)))
                         .background(if (open) Color.Transparent else Color.Black.copy(alpha = 0.4f))
-                        .clickable { filter = i },
+                        .kitFocus()
+                        .selectable(selected = open, role = Role.Tab) { filter = i }
+                        .semantics { contentDescription = name },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (t == null) {
@@ -700,7 +725,7 @@ private fun AmbientRecents(
                         modifier = Modifier.height(96.dp),
                         value = DateUtils.formatDateTime(LocalContext.current, r.date, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_NUMERIC_DATE),
                         leading = {
-                            Icon(icon, null, tint = color, modifier = Modifier.size(30.dp))
+                            Icon(icon, stringResource(recentLabel(r.type)), tint = color, modifier = Modifier.size(30.dp))
                             Spacer(Modifier.width(14.dp))
                             FramedPicture(66.dp)
                             if (r.name.isNotBlank()) {

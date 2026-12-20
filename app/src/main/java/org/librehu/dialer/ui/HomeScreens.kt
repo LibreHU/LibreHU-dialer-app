@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -29,6 +30,7 @@ import androidx.compose.material.icons.automirrored.filled.CallMade
 import androidx.compose.material.icons.automirrored.filled.CallMissed
 import androidx.compose.material.icons.automirrored.filled.CallReceived
 import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -42,8 +44,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -92,9 +97,11 @@ fun Pill(
     }
     Row(
         Modifier
-            .clip(RoundedCornerShape(50))
+            .heightIn(min = KIT_TARGET)
+                .clip(RoundedCornerShape(50))
             .background(if (selected) DialerColors.Accent else DialerColors.Raised)
-            .clickable(onClick = onClick)
+            .kitFocus().kitSelected(selected)
+                .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 22.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -249,6 +256,18 @@ private fun RecentList(
 
 // --- Contacts ----------------------------------------------------------------------------------------------------
 
+/** No contacts yet: say why and offer the Bluetooth settings (audit 19/12: the sentence alone had no action). */
+@Composable
+internal fun ContactsEmpty(color: Color) {
+    val context = LocalContext.current
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.contacts_empty), color = color, fontSize = if (carStyled) 22.sp else 18.sp)
+        Pill(stringResource(R.string.open_bluetooth), icon = Icons.Default.Bluetooth) {
+            runCatching { context.startActivity(android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ContactsScreen(
@@ -296,7 +315,7 @@ fun ContactsScreen(
         }
         Spacer(Modifier.height(10.dp))
         if (contacts.isEmpty()) {
-            Text(stringResource(R.string.contacts_empty), color = DialerColors.Muted, fontSize = 15.sp, modifier = Modifier.padding(8.dp))
+            ContactsEmpty(DialerColors.Muted)
         }
         val callLabel = stringResource(R.string.call)
         LazyColumn(

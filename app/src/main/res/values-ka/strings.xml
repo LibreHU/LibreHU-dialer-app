@@ -129,4 +129,11 @@
     <string name="jancar_connecting">მიმდინარეობს დაკავშირება Jancar-ის Bluetooth სერვისთან…</string>
     <string name="jancar_lost">Jancar-ის Bluetooth სერვისი შეჩერდა</string>
     <string name="jancar_missing">Jancar-ის Bluetooth სერვისი (com.jancar.btservice) არ არის დაინსტალირებული</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">უკან</string>
+    <string name="kit_options">პარამეტრები</string>
+    <string name="kit_on">ჩართ.</string>
+    <string name="kit_off">გამორთ.</string>
+    <string name="kit_page">გვერდი %1$d / %2$d</string>
+    <string name="open_bluetooth">Bluetooth-ის პარამეტრების გახსნა</string>
 </resources>

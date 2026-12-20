@@ -129,4 +129,11 @@
     <string name="jancar_connecting">Jancar Bluetooth 서비스에 연결하는 중…</string>
     <string name="jancar_lost">Jancar Bluetooth 서비스가 중지되었습니다</string>
     <string name="jancar_missing">Jancar Bluetooth 서비스(com.jancar.btservice)가 설치되어 있지 않습니다</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">뒤로</string>
+    <string name="kit_options">옵션</string>
+    <string name="kit_on">켜기</string>
+    <string name="kit_off">끄기</string>
+    <string name="kit_page">%2$d페이지 중 %1$d페이지</string>
+    <string name="open_bluetooth">블루투스 설정 열기</string>
 </resources>

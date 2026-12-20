@@ -129,4 +129,11 @@
     <string name="jancar_connecting">Jancar की Bluetooth सेवा से कनेक्ट हो रहा है…</string>
     <string name="jancar_lost">Jancar की Bluetooth सेवा बंद हो गई</string>
     <string name="jancar_missing">Jancar की Bluetooth सेवा (com.jancar.btservice) इंस्टॉल नहीं है</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">वापस</string>
+    <string name="kit_options">विकल्प</string>
+    <string name="kit_on">चालू</string>
+    <string name="kit_off">बंद</string>
+    <string name="kit_page">पृष्ठ %1$d / %2$d</string>
+    <string name="open_bluetooth">ब्लूटूथ सेटिंग खोलें</string>
 </resources>

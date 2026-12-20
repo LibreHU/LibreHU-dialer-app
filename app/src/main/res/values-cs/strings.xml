@@ -129,4 +129,11 @@
     <string name="jancar_connecting">Připojování ke službě Bluetooth od Jancar…</string>
     <string name="jancar_lost">Služba Bluetooth od Jancar se zastavila</string>
     <string name="jancar_missing">Služba Bluetooth od Jancar (com.jancar.btservice) není nainstalována</string>
+    <!-- LibreHU car kit (CarKit.kt): names and states for screen readers -->
+    <string name="kit_back">Zpět</string>
+    <string name="kit_options">Možnosti</string>
+    <string name="kit_on">ZAP</string>
+    <string name="kit_off">VYP</string>
+    <string name="kit_page">Strana %1$d z %2$d</string>
+    <string name="open_bluetooth">Otevřít nastavení Bluetooth</string>
 </resources>
