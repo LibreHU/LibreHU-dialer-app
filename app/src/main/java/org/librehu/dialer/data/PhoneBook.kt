@@ -174,6 +174,17 @@ object PhoneBook {
 
     fun normalize(n: String): String = n.filter { it.isDigit() || it == '+' }
 
+    /**
+     * The number as a phone dials it: digits, a leading `+`, `*` `#` and the pauses `, ; p w`. Spaces, dashes, dots
+     * and brackets go: Android phones share their phone book over Bluetooth in the US format (`061-234-5678`,
+     * AOSP vCard `VCardUtils.getPhoneNumberFormat` = `FORMAT_NANP`), and LibreHU-service refused the dashes.
+     */
+    fun dialString(n: String): String {
+        val t = n.trim().removePrefix("tel:").trim()
+        val kept = t.filter { it.isDigit() || it in "*#,;pwPW" }
+        return if (t.startsWith("+")) "+$kept" else kept
+    }
+
     private fun granted(
         context: Context,
         permission: String,

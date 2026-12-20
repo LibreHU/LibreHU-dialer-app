@@ -177,17 +177,19 @@ class JancarBackend(
 
     private val connection =
         object : ServiceConnection {
+            // Nullable: Android passes both, a test harness (Robolectric) may not.
             override fun onServiceConnected(
-                name: ComponentName,
-                binder: IBinder,
+                name: ComponentName?,
+                binder: IBinder?,
             ) {
+                binder ?: return
                 service = binder
                 _link.value = _link.value.copy(available = true, message = "")
                 transact(TX_REQUEST_LISTENER) { writeStrongBinder(listener) }
                 transact(TX_GET_CURRENT_DEVICE_NAME) { writeStrongBinder(nameCallback) }
             }
 
-            override fun onServiceDisconnected(name: ComponentName) {
+            override fun onServiceDisconnected(name: ComponentName?) {
                 service = null
                 _link.value = PhoneLink(message = app.getString(org.librehu.dialer.R.string.jancar_lost))
                 _calls.value = emptyList()
