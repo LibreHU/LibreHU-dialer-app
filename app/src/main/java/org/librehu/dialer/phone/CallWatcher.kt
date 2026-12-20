@@ -1,5 +1,6 @@
 package org.librehu.dialer.phone
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -8,7 +9,10 @@ import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -32,7 +36,15 @@ class CallWatcherService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        startForeground(NOTIFICATION_ID, notification())
+        // Android 14+ refuses a connectedDevice foreground service until BLUETOOTH_CONNECT is granted (SecurityException
+        // in onCreate = the app crashed): stop instead; the activity starts the watcher again once it is granted.
+        try {
+            startForeground(NOTIFICATION_ID, notification())
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "foreground refused: ${e.message}")
+            stopSelf()
+            return
+        }
         val phone = Phone.get(this)
         scope.launch {
             phone.calls.collect { calls ->
@@ -92,8 +104,15 @@ class CallWatcherService : Service() {
         private const val CHANNEL = "watcher"
         private const val NOTIFICATION_ID = 1
 
+        private const val TAG = "CallWatcher"
+
+        /** True when Android lets the watcher run in the foreground (type connectedDevice, Android 14+). */
+        private fun allowed(context: Context): Boolean =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+                context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+
         fun start(context: Context) {
-            if (PhoneBackends.NEEDS_DEFAULT_DIALER) return
+            if (PhoneBackends.NEEDS_DEFAULT_DIALER || !allowed(context)) return
             runCatching { context.startForegroundService(Intent(context, CallWatcherService::class.java)) }
         }
     }
