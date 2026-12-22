@@ -14,7 +14,6 @@
     <string name="call_reject">Weigeren</string>
     <string name="call_end">Ophangen</string>
     <string name="call_mute">Microfoon uit</string>
-    <string name="call_unmute">Microfoon aan</string>
     <string name="call_keypad">Toetsenblok</string>
     <string name="call_hold">Wachtstand</string>
     <string name="call_swap">Wisselen</string>

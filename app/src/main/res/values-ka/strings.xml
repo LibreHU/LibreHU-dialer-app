@@ -14,7 +14,6 @@
     <string name="call_reject">უარყოფა</string>
     <string name="call_end">დასრულება</string>
     <string name="call_mute">მიკროფონი გამორთულია</string>
-    <string name="call_unmute">მიკროფონის ჩართვა</string>
     <string name="call_keypad">კლავიატურა</string>
     <string name="call_hold">შეყოვნება</string>
     <string name="call_swap">გადართვა</string>

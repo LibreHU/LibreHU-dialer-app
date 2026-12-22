@@ -14,7 +14,6 @@
     <string name="call_reject">Odmítnout</string>
     <string name="call_end">Zavěsit</string>
     <string name="call_mute">Ztlumit mikrofon</string>
-    <string name="call_unmute">Zapnout mikrofon</string>
     <string name="call_keypad">Klávesnice</string>
     <string name="call_hold">Podržet</string>
     <string name="call_swap">Přepnout</string>

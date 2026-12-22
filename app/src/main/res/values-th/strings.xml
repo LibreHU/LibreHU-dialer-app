@@ -14,7 +14,6 @@
     <string name="call_reject">ปฏิเสธ</string>
     <string name="call_end">วางสาย</string>
     <string name="call_mute">ปิดไมค์แล้ว</string>
-    <string name="call_unmute">เปิดไมค์</string>
     <string name="call_keypad">แป้นกด</string>
     <string name="call_hold">พักสาย</string>
     <string name="call_swap">สลับสาย</string>

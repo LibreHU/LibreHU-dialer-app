@@ -87,7 +87,7 @@ fun elapsed(since: Long): String {
 }
 
 @Composable
-private fun statusText(call: PhoneCall): String =
+internal fun statusText(call: PhoneCall): String =
     when (call.status) {
         CallStatus.DIALING -> stringResource(R.string.status_dialing)
         CallStatus.ALERTING -> stringResource(R.string.status_alerting)
