@@ -13,7 +13,6 @@
     <string name="call_reject">Refuser</string>
     <string name="call_end">Raccrocher</string>
     <string name="call_mute">Micro coupé</string>
-    <string name="call_unmute">Réactiver micro</string>
     <string name="call_keypad">Clavier</string>
     <string name="call_hold">Attente</string>
     <string name="call_swap">Permuter</string>

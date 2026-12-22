@@ -56,7 +56,8 @@ Seuls `phone/PhoneBackends.kt`, le moteur et le manifeste diffèrent entre branc
 ```
 org.librehu.dialer
 ├── MainActivity.kt        intents (tel:, DIAL, onglet, écran d'appel), autorisations, appli par défaut
-├── CallBubble.kt          commandes flottantes (fenêtre superposée)
+├── CallBubble.kt          appel par-dessus les autres applis : carte de l'appel entrant, puis barre déplaçable (Material 3
+│                          Expressive) ; un appui ailleurs ne les ferme pas, pour ne pas perdre l'appel
 ├── phone/                 PhoneBackend (interface), moteur de la branche, Phone (instance partagée)
 ├── data/PhoneBook.kt      contacts, journal, favoris, recherche de nom (fournisseurs Android)
 ├── data/T9.kt            recherche T9 (nom → chiffres, score début de nom / de mot / initiales)

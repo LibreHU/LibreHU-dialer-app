@@ -14,7 +14,6 @@
     <string name="call_reject">Recusar</string>
     <string name="call_end">Desligar</string>
     <string name="call_mute">Microfone mudo</string>
-    <string name="call_unmute">Ativar microfone</string>
     <string name="call_keypad">Teclado</string>
     <string name="call_hold">Espera</string>
     <string name="call_swap">Alternar</string>

@@ -14,7 +14,6 @@
     <string name="call_reject">Reddet</string>
     <string name="call_end">Kapat</string>
     <string name="call_mute">Mikrofon kapalı</string>
-    <string name="call_unmute">Mikrofonu aç</string>
     <string name="call_keypad">Tuş takımı</string>
     <string name="call_hold">Beklet</string>
     <string name="call_swap">Değiştir</string>

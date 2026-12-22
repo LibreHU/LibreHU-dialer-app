@@ -14,7 +14,6 @@
     <string name="call_reject">अस्वीकार करें</string>
     <string name="call_end">समाप्त करें</string>
     <string name="call_mute">माइक बंद</string>
-    <string name="call_unmute">माइक चालू करें</string>
     <string name="call_keypad">कीपैड</string>
     <string name="call_hold">होल्ड</string>
     <string name="call_swap">बदलें</string>
