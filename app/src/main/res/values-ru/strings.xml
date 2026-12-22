@@ -14,7 +14,6 @@
     <string name="call_reject">Отклонить</string>
     <string name="call_end">Завершить</string>
     <string name="call_mute">Микрофон выкл.</string>
-    <string name="call_unmute">Включить микрофон</string>
     <string name="call_keypad">Клавиатура</string>
     <string name="call_hold">Удержание</string>
     <string name="call_swap">Переключить</string>

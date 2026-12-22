@@ -14,7 +14,6 @@
     <string name="call_reject">거절</string>
     <string name="call_end">종료</string>
     <string name="call_mute">마이크 끔</string>
-    <string name="call_unmute">마이크 켜기</string>
     <string name="call_keypad">키패드</string>
     <string name="call_hold">보류</string>
     <string name="call_swap">전환</string>

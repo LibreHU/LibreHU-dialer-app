@@ -14,7 +14,6 @@
     <string name="call_reject">Rifiuta</string>
     <string name="call_end">Riaggancia</string>
     <string name="call_mute">Microfono muto</string>
-    <string name="call_unmute">Riattiva microfono</string>
     <string name="call_keypad">Tastiera</string>
     <string name="call_hold">Attesa</string>
     <string name="call_swap">Scambia</string>
