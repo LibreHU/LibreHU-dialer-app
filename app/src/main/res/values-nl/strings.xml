@@ -135,4 +135,9 @@
     <string name="kit_off">UIT</string>
     <string name="kit_page">Pagina %1$d van %2$d</string>
     <string name="open_bluetooth">Bluetooth-instellingen openen</string>
+    <string name="over_lock_screen">Ook op het vergrendelscherm</string>
+    <string name="over_lock_screen_hint">Kaart van het inkomende gesprek en gespreksknoppen, ook over de screensaver</string>
+    <string name="over_lock_permission">Nog niet actief. Zet ‘%1$s’ aan in de toegankelijkheidsinstellingen van Android.</string>
+    <string name="over_lock_service">LibreHU-gesprekken op het vergrendelscherm</string>
+    <string name="over_lock_service_description">Toont de kaart van het inkomende gesprek en de gespreksknoppen over het vergrendelscherm. Deze service leest het scherm niet en ontvangt geen gebeurtenissen van apps.</string>
 </resources>

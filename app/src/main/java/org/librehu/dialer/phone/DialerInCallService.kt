@@ -27,8 +27,9 @@ class DialerInCallService : InCallService() {
         TelecomCalls.add(call)
         @Suppress("DEPRECATION")
         val ringing = call.state == Call.STATE_RINGING
-        // Incoming call: a card over the current app (navigation stays visible), not the full screen.
-        if (ringing && !MainActivity.visible && CallBubble.wanted(this, incoming = true)) {
+        // Incoming call: a card over the current app (navigation stays visible), not the full screen, unless the lock
+        // screen would hide the card.
+        if (ringing && !MainActivity.visible && CallBubble.wanted(this, incoming = true) && !CallBubble.behindLockScreen(this)) {
             CallBubble.show(this, incoming = true)
             return
         }

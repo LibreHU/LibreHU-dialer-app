@@ -53,9 +53,10 @@ class CallWatcherService : Service() {
                 seen.retainAll(live.map { it.id }.toSet())
                 fresh.forEach { seen += it.id }
                 if (MainActivity.visible) return@collect
-                val ringing = live.any { it.status.incoming }
-                if (ringing && CallBubble.wanted(this@CallWatcherService, incoming = true)) {
-                    // Incoming call: a card over the current app (navigation stays visible), not the full screen.
+                val card = live.any { it.status.incoming } && CallBubble.wanted(this@CallWatcherService, incoming = true)
+                if (card && !CallBubble.behindLockScreen(this@CallWatcherService)) {
+                    // Incoming call: a card over the current app (navigation stays visible), not the full screen, unless
+                    // the lock screen would hide the card.
                     CallBubble.show(this@CallWatcherService, incoming = true)
                 } else if (fresh.isNotEmpty() && DialerPreferences.openOnCall(this@CallWatcherService)) {
                     startActivity(
@@ -64,7 +65,7 @@ class CallWatcherService : Service() {
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
                     )
                 } else if (live.isNotEmpty()) {
-                    CallBubble.show(this@CallWatcherService)
+                    CallBubble.show(this@CallWatcherService, incoming = card)
                 }
             }
         }

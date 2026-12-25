@@ -2,6 +2,7 @@ package org.librehu.dialer.ui
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.compose.foundation.background
@@ -38,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +51,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.librehu.dialer.DialerPreferences
 import org.librehu.dialer.DialerWidgetTheme
 import org.librehu.dialer.R
@@ -138,16 +144,17 @@ fun SettingsScreen(
                 SwitchLine(stringResource(R.string.incoming_overlay), stringResource(R.string.incoming_overlay_hint), incomingOverlay) {
                     incomingOverlay = it
                     DialerPreferences.setIncomingOverlay(context, it)
-                    if (it && !Settings.canDrawOverlays(context)) actions.openOverlaySettings()
+                    if (it && !PanelLayer.canShow(context)) actions.openOverlaySettings()
                 }
                 SwitchLine(stringResource(R.string.call_bubble), stringResource(R.string.call_bubble_hint), bubble) {
                     bubble = it
                     DialerPreferences.setCallBubble(context, it)
-                    if (it && !Settings.canDrawOverlays(context)) actions.openOverlaySettings()
+                    if (it && !PanelLayer.canShow(context)) actions.openOverlaySettings()
                 }
-                if (bubble && !Settings.canDrawOverlays(context)) {
+                if (bubble && !PanelLayer.canShow(context)) {
                     Pill(stringResource(R.string.overlay_allow), onClick = actions.openOverlaySettings)
                 }
+                if (bubble || incomingOverlay) LockScreenSwitch()
             }
         }
 
@@ -217,6 +224,36 @@ fun SettingsScreen(
         }
     }
     if (info) InfoDialog { info = false }
+}
+
+/** Call card and call controls over the lock screen too ([PanelLayer]). */
+@Composable
+private fun LockScreenSwitch() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var on by remember { mutableStateOf(DialerPreferences.overLockScreen(context)) }
+    val connected by PanelLayer.connected.collectAsStateWithLifecycle()
+
+    /** With root at once; else Android's accessibility settings, when the user asked for them. */
+    fun enable(openSettings: Boolean) {
+        scope.launch {
+            if (withContext(Dispatchers.IO) { PanelLayer.enableWithRoot(context) } || !openSettings) return@launch
+            runCatching { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+    }
+    SwitchLine(stringResource(R.string.over_lock_screen), stringResource(R.string.over_lock_screen_hint), on) {
+        on = it
+        DialerPreferences.setOverLockScreen(context, it)
+        if (it) enable(openSettings = false)
+    }
+    if (on && !connected) {
+        Text(
+            stringResource(R.string.over_lock_permission, stringResource(R.string.over_lock_service)),
+            color = DialerColors.Muted,
+            fontSize = 13.sp,
+        )
+        Pill(stringResource(R.string.grant), selected = true) { enable(openSettings = true) }
+    }
 }
 
 private fun granted(

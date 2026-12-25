@@ -135,4 +135,9 @@
     <string name="kit_off">NU</string>
     <string name="kit_page">Pagina %1$d din %2$d</string>
     <string name="open_bluetooth">Deschide setările Bluetooth</string>
+    <string name="over_lock_screen">Și pe ecranul de blocare</string>
+    <string name="over_lock_screen_hint">Cardul apelului primit și comenzile de apel, și peste economizorul de ecran</string>
+    <string name="over_lock_permission">Încă nu este activ. Activați „%1$s” în setările de accesibilitate Android.</string>
+    <string name="over_lock_service">Apelurile LibreHU pe ecranul de blocare</string>
+    <string name="over_lock_service_description">Afișează cardul apelului primit și comenzile de apel peste ecranul de blocare. Acest serviciu nu citește ecranul și nu primește evenimente de la aplicații.</string>
 </resources>

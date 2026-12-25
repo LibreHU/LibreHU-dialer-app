@@ -135,4 +135,9 @@
     <string name="kit_off">MATI</string>
     <string name="kit_page">Halaman %1$d dari %2$d</string>
     <string name="open_bluetooth">Buka setelan Bluetooth</string>
+    <string name="over_lock_screen">Juga di layar kunci</string>
+    <string name="over_lock_screen_hint">Kartu panggilan masuk dan kontrol panggilan, juga di atas screensaver</string>
+    <string name="over_lock_permission">Belum aktif. Aktifkan “%1$s” di setelan aksesibilitas Android.</string>
+    <string name="over_lock_service">Panggilan LibreHU di layar kunci</string>
+    <string name="over_lock_service_description">Menampilkan kartu panggilan masuk dan kontrol panggilan di atas layar kunci. Layanan ini tidak membaca layar dan tidak menerima peristiwa dari aplikasi.</string>
 </resources>
