@@ -28,6 +28,9 @@ data class DialerPalette(
             accentArgb: Int,
         ): DialerPalette {
             val accent = if (accentArgb != 0) Color(accentArgb) else Color(if (dark) 0xFF8AB4F8 else 0xFF1A73E8)
+            // The launcher's colour can be light or dark whatever the mode: the text on it is the one that reads better.
+            val ink = Color(0xFF202124)
+            val onAccent = if (contrast(ink, accent) >= contrast(Color.White, accent)) ink else Color.White
             return if (dark) {
                 DialerPalette(
                     true,
@@ -35,7 +38,7 @@ data class DialerPalette(
                     Color(0xFF1E1F22),
                     Color(0xFF2B2D31),
                     accent,
-                    Color(0xFF202124),
+                    onAccent,
                     Color(0xFFE8EAED),
                     Color(0xFF9AA0A6),
                 )
@@ -46,8 +49,8 @@ data class DialerPalette(
                     Color(0xFFFFFFFF),
                     Color(0xFFE8EAED),
                     accent,
-                    Color.White,
-                    Color(0xFF202124),
+                    onAccent,
+                    ink,
                     Color(0xFF5F6368),
                 )
             }
