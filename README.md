@@ -32,6 +32,10 @@ Captures sur l'émulateur Android 9 (1280×720, 160 dpi comme l'autoradio), sans
   raccrocher, déplaçables ; un toucher rouvre l'écran d'appel (autorisation « affichage par-dessus »).
 - **Appel entrant par-dessus les applis** : carte façon Android Auto (initiale, nom, numéro, Refuser / Répondre) au
   lieu de l'écran d'appel complet, aux couleurs du launcher ; devient les commandes flottantes une fois décroché.
+- **Aussi sur l'écran verrouillé** et par-dessus l'économiseur d'écran (Réglages, actif par défaut) : la carte et les
+  commandes prennent la couche d'un service d'accessibilité, qui ne lit pas l'écran et ne reçoit aucun évènement. Activé par
+  la ROM LibreHU au démarrage ; sinon bouton « Autoriser » sous l'option (root, ou réglages d'accessibilité d'Android).
+  Sans lui, un appel reçu écran verrouillé ouvre l'écran d'appel complet : Android cacherait la carte.
 - **En-tête** : réseau du téléphone (barres, opérateur, itinérance, « Pas de service », batterie) lu sur le profil
   HFP, à la place de l'heure.
 - **Widgets** : raccourcis (favoris), derniers appels et **clavier** (12 touches, effacer, appeler : l'appel
@@ -59,7 +63,8 @@ org.librehu.dialer
 ├── phone/                 PhoneBackend (interface), moteur de la branche, Phone (instance partagée)
 ├── data/PhoneBook.kt      contacts, journal, favoris, recherche de nom (fournisseurs Android)
 ├── data/T9.kt            recherche T9 (nom → chiffres, score début de nom / de mot / initiales)
-├── ui/                    écrans Compose (onglets, appel, réglages), thème partagé avec le launcher
+├── ui/                    écrans Compose (onglets, appel, réglages), thème partagé avec le launcher ; PanelLayer.kt :
+│                          couche des fenêtres au-dessus de l'écran verrouillé
 ├── DialerWidgets.kt       widgets raccourcis et derniers appels
 ├── DialerKeypadWidget.kt  widget clavier (numéro par widget, appel via MainActivity)
 └── ThemeFollower.kt       thème du launcher (content://org.librehu.launcher.theme/theme + THEME_CHANGED)

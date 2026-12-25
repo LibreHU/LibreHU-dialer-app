@@ -132,4 +132,9 @@
     <string name="kit_off">बंद</string>
     <string name="kit_page">पृष्ठ %1$d / %2$d</string>
     <string name="open_bluetooth">ब्लूटूथ सेटिंग खोलें</string>
+    <string name="over_lock_screen">लॉक स्क्रीन पर भी</string>
+    <string name="over_lock_screen_hint">आने वाली कॉल का कार्ड और कॉल नियंत्रण, स्क्रीन सेवर के ऊपर भी</string>
+    <string name="over_lock_permission">अभी सक्रिय नहीं है। Android की सुलभता सेटिंग में “%1$s” चालू करें।</string>
+    <string name="over_lock_service">लॉक स्क्रीन पर LibreHU कॉल</string>
+    <string name="over_lock_service_description">लॉक स्क्रीन के ऊपर आने वाली कॉल का कार्ड और कॉल नियंत्रण दिखाता है। यह सेवा स्क्रीन नहीं पढ़ती और ऐप से कोई इवेंट नहीं लेती।</string>
 </resources>

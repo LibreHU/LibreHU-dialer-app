@@ -132,4 +132,9 @@
     <string name="kit_off">OFF</string>
     <string name="kit_page">Page %1$d of %2$d</string>
     <string name="open_bluetooth">Open Bluetooth settings</string>
+    <string name="over_lock_screen">On the lock screen too</string>
+    <string name="over_lock_screen_hint">Incoming call card and call controls, over the screen saver as well</string>
+    <string name="over_lock_permission">Not active yet. Turn on “%1$s” in Android\'s accessibility settings.</string>
+    <string name="over_lock_service">LibreHU calls on the lock screen</string>
+    <string name="over_lock_service_description">Shows the incoming call card and the call controls over the lock screen. This service does not read the screen and receives no event from the apps.</string>
 </resources>

@@ -132,4 +132,9 @@
     <string name="kit_off">NON</string>
     <string name="kit_page">Page %1$d sur %2$d</string>
     <string name="open_bluetooth">Ouvrir les réglages Bluetooth</string>
+    <string name="over_lock_screen">Aussi sur l\'écran verrouillé</string>
+    <string name="over_lock_screen_hint">Carte d\'appel entrant et commandes d\'appel, y compris par-dessus l\'économiseur d\'écran</string>
+    <string name="over_lock_permission">Pas encore actif. Activez « %1$s » dans les réglages d\'accessibilité d\'Android.</string>
+    <string name="over_lock_service">Appels LibreHU sur l\'écran verrouillé</string>
+    <string name="over_lock_service_description">Affiche la carte d\'appel entrant et les commandes d\'appel par-dessus l\'écran verrouillé. Ce service ne lit pas l\'écran et ne reçoit aucun évènement des applis.</string>
 </resources>

@@ -132,4 +132,9 @@
     <string name="kit_off">关</string>
     <string name="kit_page">第 %1$d 页，共 %2$d 页</string>
     <string name="open_bluetooth">打开蓝牙设置</string>
+    <string name="over_lock_screen">也显示在锁定屏幕上</string>
+    <string name="over_lock_screen_hint">来电卡片和通话控制，也显示在屏保上方</string>
+    <string name="over_lock_permission">尚未生效。请在 Android 无障碍设置中开启“%1$s”。</string>
+    <string name="over_lock_service">锁定屏幕上的 LibreHU 通话</string>
+    <string name="over_lock_service_description">在锁定屏幕上方显示来电卡片和通话控制。此服务不读取屏幕内容，也不接收应用事件。</string>
 </resources>

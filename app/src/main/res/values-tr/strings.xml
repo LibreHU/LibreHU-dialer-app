@@ -132,4 +132,9 @@
     <string name="kit_off">KAPALI</string>
     <string name="kit_page">Sayfa %1$d / %2$d</string>
     <string name="open_bluetooth">Bluetooth ayarlarını aç</string>
+    <string name="over_lock_screen">Kilit ekranında da</string>
+    <string name="over_lock_screen_hint">Gelen arama kartı ve arama denetimleri, ekran koruyucunun üzerinde de</string>
+    <string name="over_lock_permission">Henüz etkin değil. Android erişilebilirlik ayarlarında “%1$s” hizmetini açın.</string>
+    <string name="over_lock_service">Kilit ekranında LibreHU aramaları</string>
+    <string name="over_lock_service_description">Gelen arama kartını ve arama denetimlerini kilit ekranının üzerinde gösterir. Bu hizmet ekranı okumaz ve uygulamalardan olay almaz.</string>
 </resources>

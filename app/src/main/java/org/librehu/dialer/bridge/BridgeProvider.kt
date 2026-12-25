@@ -6,6 +6,8 @@ import org.librehu.dialer.DialerWidgetTheme
 import org.librehu.dialer.R
 import org.librehu.dialer.ThemeMode
 import org.librehu.dialer.WidgetStyle
+import org.librehu.dialer.ui.PanelLayer
+import kotlin.concurrent.thread
 
 /**
  * The phone app's settings for LibreHU's phone app (through LibreHU-service's bridge, [BridgeKitProvider]): calls
@@ -25,6 +27,10 @@ class BridgeProvider : BridgeKitProvider() {
                 }
                 switch("call_bubble", s(R.string.call_bubble), DialerPreferences.callBubble(context), s(R.string.call_bubble_hint)) { v ->
                     DialerPreferences.setCallBubble(context, v)
+                }
+                switch("over_lock_screen", s(R.string.over_lock_screen), DialerPreferences.overLockScreen(context), s(R.string.over_lock_screen_hint)) { v ->
+                    DialerPreferences.setOverLockScreen(context, v)
+                    if (v) thread(name = "panel-layer") { PanelLayer.enableWithRoot(context) }
                 }
                 section(s(R.string.settings_appearance))
                 pick("app_theme", s(R.string.settings_appearance), DialerPreferences.appTheme(context), s(R.string.settings_theme_hint), label = { s(it.label) }) { v ->

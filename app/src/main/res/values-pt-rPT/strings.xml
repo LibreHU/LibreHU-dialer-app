@@ -132,4 +132,9 @@
     <string name="kit_off">NÃO</string>
     <string name="kit_page">Página %1$d de %2$d</string>
     <string name="open_bluetooth">Abrir definições de Bluetooth</string>
+    <string name="over_lock_screen">Também no ecrã de bloqueio</string>
+    <string name="over_lock_screen_hint">Cartão da chamada recebida e controlos de chamada, também sobre a proteção de ecrã</string>
+    <string name="over_lock_permission">Ainda não está ativo. Ative «%1$s» nas definições de acessibilidade do Android.</string>
+    <string name="over_lock_service">Chamadas do LibreHU no ecrã de bloqueio</string>
+    <string name="over_lock_service_description">Mostra o cartão da chamada recebida e os controlos de chamada sobre o ecrã de bloqueio. Este serviço não lê o ecrã nem recebe eventos das aplicações.</string>
 </resources>
