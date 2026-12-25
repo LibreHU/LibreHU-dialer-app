@@ -137,4 +137,9 @@
     <string name="kit_off">VYP</string>
     <string name="kit_page">Strana %1$d z %2$d</string>
     <string name="open_bluetooth">Otevřít nastavení Bluetooth</string>
+    <string name="over_lock_screen">Také na zamykací obrazovce</string>
+    <string name="over_lock_screen_hint">Karta příchozího hovoru a ovládání hovoru, i přes spořič obrazovky</string>
+    <string name="over_lock_permission">Zatím neaktivní. Zapněte „%1$s“ v nastavení usnadnění přístupu Androidu.</string>
+    <string name="over_lock_service">Hovory LibreHU na zamykací obrazovce</string>
+    <string name="over_lock_service_description">Zobrazuje kartu příchozího hovoru a ovládání hovoru přes zamykací obrazovku. Tato služba nečte obrazovku a nedostává žádné události z aplikací.</string>
 </resources>

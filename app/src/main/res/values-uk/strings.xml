@@ -137,4 +137,9 @@
     <string name="kit_off">ВИМК</string>
     <string name="kit_page">Сторінка %1$d з %2$d</string>
     <string name="open_bluetooth">Відкрити налаштування Bluetooth</string>
+    <string name="over_lock_screen">Також на екрані блокування</string>
+    <string name="over_lock_screen_hint">Картка вхідного виклику та кнопки виклику, також поверх заставки</string>
+    <string name="over_lock_permission">Ще не працює. Увімкніть «%1$s» у налаштуваннях спеціальних можливостей Android.</string>
+    <string name="over_lock_service">Виклики LibreHU на екрані блокування</string>
+    <string name="over_lock_service_description">Показує картку вхідного виклику та кнопки виклику поверх екрана блокування. Ця служба не читає екран і не отримує подій від застосунків.</string>
 </resources>

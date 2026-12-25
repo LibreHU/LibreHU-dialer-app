@@ -38,6 +38,7 @@ internal object DialerPreferences {
     private const val CALL_BUBBLE = "call_bubble"
     private const val OPEN_ON_CALL = "open_on_call"
     private const val INCOMING_OVERLAY = "incoming_overlay"
+    private const val OVER_LOCK_SCREEN = "over_lock_screen"
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -57,6 +58,14 @@ internal object DialerPreferences {
 
     /** Incoming call as a card over the current app (Android Auto style) instead of the full call screen. */
     fun incomingOverlay(context: Context): Boolean = prefs(context).getBoolean(INCOMING_OVERLAY, true)
+
+    /** The two above over the lock screen and the screen saver too ([org.librehu.dialer.ui.PanelLayer]). */
+    fun overLockScreen(context: Context): Boolean = prefs(context).getBoolean(OVER_LOCK_SCREEN, true)
+
+    fun setOverLockScreen(
+        context: Context,
+        value: Boolean,
+    ) = prefs(context).edit().putBoolean(OVER_LOCK_SCREEN, value).apply()
 
     fun setIncomingOverlay(
         context: Context,

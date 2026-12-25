@@ -137,4 +137,9 @@
     <string name="kit_off">ВЫКЛ</string>
     <string name="kit_page">Страница %1$d из %2$d</string>
     <string name="open_bluetooth">Открыть настройки Bluetooth</string>
+    <string name="over_lock_screen">Также на экране блокировки</string>
+    <string name="over_lock_screen_hint">Карточка входящего вызова и кнопки вызова, в том числе поверх заставки</string>
+    <string name="over_lock_permission">Пока не работает. Включите «%1$s» в настройках специальных возможностей Android.</string>
+    <string name="over_lock_service">Вызовы LibreHU на экране блокировки</string>
+    <string name="over_lock_service_description">Показывает карточку входящего вызова и кнопки вызова поверх экрана блокировки. Служба не читает экран и не получает событий от приложений.</string>
 </resources>

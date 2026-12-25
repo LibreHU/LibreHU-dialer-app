@@ -1,10 +1,10 @@
 package org.librehu.dialer
 
+import android.app.KeyguardManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
-import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -24,6 +24,7 @@ import org.librehu.dialer.ui.IncomingCallCard
 import org.librehu.dialer.ui.OngoingCallBar
 import org.librehu.dialer.ui.OverlayTheme
 import org.librehu.dialer.ui.OverlayWindow
+import org.librehu.dialer.ui.PanelLayer
 import org.librehu.dialer.ui.primaryCall
 
 /**
@@ -37,8 +38,15 @@ object CallBubble {
         context: Context,
         incoming: Boolean,
     ): Boolean =
-        Settings.canDrawOverlays(context) &&
+        PanelLayer.canShow(context) &&
             if (incoming) DialerPreferences.incomingOverlay(context) else DialerPreferences.callBubble(context)
+
+    /**
+     * The lock screen is on and hides the overlay, whose window layer is below it ([PanelLayer]): a call has to ring on the
+     * full call screen, which shows over the lock screen.
+     */
+    fun behindLockScreen(context: Context): Boolean =
+        !PanelLayer.overLockScreen(context) && context.getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
     fun show(
         context: Context,

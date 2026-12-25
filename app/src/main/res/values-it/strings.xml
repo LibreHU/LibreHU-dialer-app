@@ -137,4 +137,9 @@
     <string name="kit_off">NO</string>
     <string name="kit_page">Pagina %1$d di %2$d</string>
     <string name="open_bluetooth">Apri impostazioni Bluetooth</string>
+    <string name="over_lock_screen">Anche nella schermata di blocco</string>
+    <string name="over_lock_screen_hint">Scheda della chiamata in arrivo e comandi di chiamata, anche sopra il salvaschermo</string>
+    <string name="over_lock_permission">Non ancora attivo. Attiva «%1$s» nelle impostazioni di accessibilità di Android.</string>
+    <string name="over_lock_service">Chiamate LibreHU nella schermata di blocco</string>
+    <string name="over_lock_service_description">Mostra la scheda della chiamata in arrivo e i comandi di chiamata sopra la schermata di blocco. Questo servizio non legge lo schermo e non riceve eventi dalle app.</string>
 </resources>
