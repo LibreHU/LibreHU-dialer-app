@@ -36,6 +36,7 @@ Captures sur l'émulateur Android 9 (1280×720, 160 dpi comme l'autoradio), sans
   commandes prennent la couche d'un service d'accessibilité, qui ne lit pas l'écran et ne reçoit aucun évènement. Activé par
   la ROM LibreHU au démarrage ; sinon bouton « Autoriser » sous l'option (root, ou réglages d'accessibilité d'Android).
   Sans lui, un appel reçu écran verrouillé ouvre l'écran d'appel complet : Android cacherait la carte.
+- **Écran éteint ou en veille** : un appel entrant allume l'écran et arrête l'économiseur d'écran.
 - **En-tête** : réseau du téléphone (barres, opérateur, itinérance, « Pas de service », batterie) lu sur le profil
   HFP, à la place de l'heure.
 - **Widgets** : raccourcis (favoris), derniers appels et **clavier** (12 touches, effacer, appeler : l'appel

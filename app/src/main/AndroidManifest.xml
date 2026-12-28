@@ -19,6 +19,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Screen turned on for an incoming call. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Floating call controls over other apps (user granted). -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
